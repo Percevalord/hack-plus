@@ -1,0 +1,255 @@
+{
+ "CTHP": {
+  "Settings": {
+   "degatsAuto": {
+    "name": "Dégâts et ripostes automatiques",
+    "hint": "Les dégâts sont lancés et retirés des Points de Vie tout seuls ; le monstre choisit une attaque au hasard quand il riposte."
+   },
+   "riposteDistance": {
+    "name": "Riposte après un tir raté à distance",
+    "hint": "Règle du livre : tout jet d'attaque raté expose le personnage. Décoché : un tir raté de loin est simplement manqué."
+   },
+   "folie": {
+    "name": "Folie passagère automatique",
+    "hint": "Quand un dé de Santé Mentale baisse, la table officielle du système est tirée et l'état posé sur le personnage. Sur un d4 : folie définitive."
+   },
+   "choc": {
+    "name": "Règle de Choc au lieu de la Folie passagère",
+    "hint": "Option du livre : quand le dé de SM baisse, on tire la table des Chocs (effets courts) au lieu de la Folie passagère."
+   },
+   "horsJeu": {
+    "name": "Hors Jeu automatique",
+    "hint": "À 0 PV le personnage est Hors Jeu ; à la fin du combat, la table des Conséquences est tirée (1d10) et l'état posé sur la fiche ; s'il survit, il récupère 1d4 PV."
+   },
+   "premiereVue": {
+    "name": "Test de Santé Mentale à la première vue d'un monstre",
+    "hint": "Quand le MJ révèle un adversaire, chaque personnage de la scène fait un test de SM (une fois par type de créature)."
+   },
+   "lampesMinutes": {
+    "name": "Lampes : minutes réelles entre deux tests d'usage",
+    "hint": "Une lampe allumée teste son dé d'usage à cet intervalle (jeu non en pause). 0 = jamais."
+   },
+   "playlistCombat": {
+    "name": "Playlist de combat",
+    "hint": "Nom de la playlist jouée au hasard pendant un combat (vide = pas de musique de combat)."
+   },
+   "sons": {
+    "name": "Sons de combat",
+    "hint": "Active les sons choisis ci-dessous et sur les fiches."
+   },
+   "vfx": {
+    "name": "Effets visuels de combat",
+    "hint": "Flammes de tir, coups, sang (nécessite le module Sequencer)."
+   },
+   "sonPistolet": {
+    "name": "Son : tir de pistolet",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonFusil": {
+    "name": "Son : tir de fusil",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonRafale": {
+    "name": "Son : rafale",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonPompe": {
+    "name": "Son : fusil à pompe",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonExplosion": {
+    "name": "Son : explosion",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonVide": {
+    "name": "Son : arme vide (clic)",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonRecharge": {
+    "name": "Son : recharge",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonCoeur": {
+    "name": "Son : battement de cœur (première vue)",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonDouleurPJ": {
+    "name": "Son par défaut : personnage blessé",
+    "hint": "Utilisé quand la fiche du personnage n'a pas son propre son."
+   },
+   "sonMortPJ": {
+    "name": "Son par défaut : personnage qui tombe",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "sonDouleurMonstre": {
+    "name": "Son par défaut : adversaire blessé",
+    "hint": "Utilisé quand la fiche de l'adversaire n'a pas son propre son."
+   },
+   "sonMortMonstre": {
+    "name": "Son par défaut : adversaire tué",
+    "hint": "Choisis un fichier son (vide = pas de son)."
+   },
+   "combatAuto": {
+    "name": "Combat automatique quand un monstre apparaît",
+    "hint": "Quand le MJ révèle un adversaire caché, un combat démarre tout seul avec les personnages de la scène (pas de jet d'initiative : les investigateurs d'abord, les adversaires ensuite, ordre modifiable par glisser-déposer). Chaque nouvel adversaire révélé rejoint le combat."
+   }
+  },
+  "Combat": {
+   "boutPortant": "Tir à bout portant sur {cible} : Désavantage.",
+   "tirer": "Tirer (Dextérité) — cible d'abord avec T",
+   "frapper": "Attaquer (Force) — cible d'abord avec T",
+   "dejaMort": "{nom} est déjà hors de combat. Choisis une autre cible.",
+   "tirManque": "Le tir manque. {nom} se rapproche…",
+   "degats": "Dégâts",
+   "nat1": "« 1 » naturel : dégâts doublés ({total} × 2{armure}).",
+   "moinsArmure": " − {n} d'armure",
+   "nat20": "« 20 » naturel : le coup porte deux fois ({total} × 2).",
+   "armurePJ": "L'armure de {nom} encaisse {n} point(s).",
+   "effondre": "<strong>{nom}</strong> s'effondre : 0 point de vie. <em>Il est Hors Jeu : à la fin du danger, lancez 1d10 sur la table des Conséquences du Hors-Jeu.</em>"
+  },
+  "Folie": {
+   "definitive": "<strong>{nom} sombre définitivement dans la folie.</strong> Le joueur peut lui dire au revoir : une dernière scène, sans résoudre l'intrigue à sa place.",
+   "acces": "<strong>{nom}</strong> : Santé Mentale {avant} → {apres}. Accès de folie passagère !",
+   "choc": "<strong>{nom}</strong> : Santé Mentale {avant} → {apres}. Choc !",
+   "tableAbsente": "Table introuvable dans le système Cthulhu Hack : tirez-la à la main.",
+   "test": "Test de Santé Mentale",
+   "sm": "Santé Mentale",
+   "desavantage": "Désavantage",
+   "baisse": "le dé baisse ({de})",
+   "tient": "tient bon."
+  },
+  "HorsJeu": {
+   "tombe": "<strong>{nom} est Hors Jeu</strong> : il titube, chancelle, incapable d'agir.",
+   "finCombat": "Les conséquences seront tirées à la fin du combat.",
+   "horsDanger": "<strong>{nom}</strong> est hors de danger : conséquences du Hors-Jeu (1d10).",
+   "survit": "{nom} survit et récupère {pv} PV ({total} PV)."
+  },
+  "Munitions": {
+   "ligne": "Munitions : {n} / {max}",
+   "videTexte": "l'arme est vide",
+   "cible": "Pour tirer avec {arme}, cible d'abord quelqu'un (touche T sur un pion).",
+   "clic": "<strong>Clic !</strong> {arme} est vide. Rien ne se passe.",
+   "recharge": "<strong>{nom}</strong> recharge {arme} ({n} cartouche(s))."
+  },
+  "Lumiere": {
+   "allume": "{nom} allume : {objet}.",
+   "eteint": "{nom} éteint : {objet}.",
+   "allumer": "Allumer",
+   "eteindre": "Éteindre",
+   "epuisee": "Épuisée",
+   "epuiseeObjet": "{objet} est épuisée.",
+   "brule": "<strong>{objet}</strong> de {nom} brûle toujours ({de} : {r}).",
+   "faiblit": "<strong>{objet}</strong> de {nom} faiblit ({de} : {r}, passe à {nd}).",
+   "fin": {
+    "lampe": "{objet} de {nom} s'éteint pour de bon : la pile est morte.",
+    "lanterne": "{objet} de {nom} s'éteint pour de bon : plus une goutte d'huile.",
+    "torche": "{objet} de {nom} n'est plus qu'un tison.",
+    "bougie": "{objet} de {nom} : la dernière bougie s'est consumée.",
+    "briquet": "{objet} de {nom} : plus rien pour faire du feu."
+   },
+   "type": {
+    "lampe": "Lampe électrique",
+    "lanterne": "Lanterne / lampe à huile",
+    "torche": "Torche",
+    "bougie": "Bougie",
+    "briquet": "Briquet / allumettes"
+   }
+  },
+  "Objets": {
+   "bouton": "Utiliser",
+   "utilise": "<strong>{nom}</strong> utilise <strong>{objet}</strong>.",
+   "deUsage": "Dé d'usage",
+   "tientBon": "tient bon",
+   "passeA": "passe à {de}",
+   "epuise": "épuisé",
+   "epuiseObjet": "{objet} est épuisé.",
+   "soins": "Soins ({formule}) : {r} → <strong>{nom}</strong> {avant} → {apres} PV.",
+   "detPasCarte": "Rien : le personnage n'est pas sur la carte.",
+   "detRien": "Rien. Aucune présence à moins de {portee} mètres… pour l'instant.",
+   "detBrule": "<strong>Ça brûle.</strong> Quelque chose est là, tout près — à quelques pas.",
+   "detChaud": "<strong>C'est chaud.</strong> Une présence, pas loin.",
+   "detTiede": "<strong>Ça tiédit.</strong> Une présence, quelque part à moins de {portee} mètres.",
+   "secret": "(seuls {nom} et le MJ le savent)"
+  },
+  "Fiche": {
+   "ammoMax": "Munitions max",
+   "ammoMaxAide": "Vide = munitions non comptées",
+   "ammoCost": "Balles par tir",
+   "ammoCostAide": "1 par défaut ; 3 pour une rafale",
+   "armure": "Armure portée (points)",
+   "armureAide": "Réduit les dégâts reçus par le personnage (cuir 1, renforcée 2, plates 3)",
+   "lumiere": "Source de lumière",
+   "aucune": "— aucune —",
+   "recharge": "Recharge : cartouches",
+   "rechargeAide": "Boîte de cartouches : recharge toute seule les armes du personnage qui la ramasse",
+   "rechargeArmes": "… pour les armes",
+   "rechargeArmesAide": "toutes (ou : Lebel, Mauser)",
+   "effet": "Effet du bouton « Utiliser »",
+   "effetAide": "Ce qui se passe quand on l'utilise (vide = pas de bouton)",
+   "action": "Action automatique",
+   "actionSoin": "Soigne (allié ciblé ou soi)",
+   "actionDetecteur": "Détecte les créatures proches",
+   "soinPortee": "Soins (formule) / portée détecteur (m)",
+   "humain": "Humain ordinaire (pas de test de SM, invisible aux détecteurs)",
+   "sonDouleur": "Son quand il est blessé",
+   "sonMort": "Son quand il tombe",
+   "sonDefaut": "son par défaut des réglages",
+   "parcourir": "Choisir un fichier son"
+  },
+  "Capacites": {
+   "bouton": "Utiliser",
+   "utilise": "<strong>{nom}</strong> utilise une capacité.",
+   "dejaUtilisee": "{cap} : déjà utilisée {quand}.",
+   "per": {
+    "Session": "cette session",
+    "Hour": "cette heure",
+    "Fight": "pendant ce combat",
+    "Permanent": "",
+    "": ""
+   },
+   "cibler": "{cap} : cible d'abord quelqu'un (touche T).",
+   "mainSure": "<strong>{nom}</strong> — <strong>{cap}</strong> : le tir sur {cible} touche d'office.",
+   "horsCombat": "{cap} : normalement hors combat.",
+   "poussee": "{cap} — Dé de Vie {de} : {r} → {avant} → {apres} PV.",
+   "erudit": "{cap} : réussit automatiquement sa prochaine Sauvegarde d'Intelligence ou de Sagesse.",
+   "deduction": "{cap} : <strong>le MJ donne un indice</strong> sur la prochaine étape de l'enquête.",
+   "rechargeCombat": "Fin du combat : les capacités « une fois par combat » sont de nouveau disponibles.",
+   "rechargeHeure": "Une heure de jeu : les capacités « une fois par heure » sont rechargées.",
+   "macroNom": "Hack+ — Nouvelle session",
+   "nouvelleSession": "<strong>Nouvelle session</strong> : toutes les capacités des personnages sont rechargées ({n})."
+  },
+  "PremiereVue": {
+   "titre": "Première vue — {monstre}"
+  },
+  "Generateur": {
+   "bouton": "Nouveau personnage",
+   "titre": "Hack+ — Nouveau personnage",
+   "nom": "Nom",
+   "archetype": "Archétype",
+   "metier": "Métier",
+   "metierAide": "ex. infirmière, reporter…",
+   "suivant": "Suivant",
+   "creer": "Créer",
+   "titreCapas": "{arch} — capacités",
+   "primaire": "Capacité de l'archétype",
+   "choisis": "Choisis-en <strong>deux</strong> :",
+   "pasDeux": "{n} capacité(s) choisie(s) au lieu de 2 — tu pourras corriger sur la fiche.",
+   "pasArchetypes": "Compendium des archétypes introuvable (système Cthulhu Hack).",
+   "capaAbsente": "Capacité « {cap} » introuvable dans le compendium.",
+   "sansNom": "{arch} sans nom",
+   "cree": "<strong>{nom}</strong> ({arch}) est créé.",
+   "sauvegardes": "Sauvegardes",
+   "capacites": "Capacités"
+  },
+  "Statut": {
+   "lumiere": "Lumière",
+   "munitions": "Munitions",
+   "eteinte": "éteinte"
+  },
+  "Soutien": {
+   "name": "Soutenir Hack+",
+   "hint": "Hack+ est gratuit. Si le module te fait gagner du temps à la table, un café sur Ko-fi aide à le faire vivre.",
+   "label": "Ouvrir Ko-fi"
+  }
+ }
+}

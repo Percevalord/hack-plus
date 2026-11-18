@@ -1,0 +1,58 @@
+{
+  "id": "hack-plus",
+  "title": "Hack+",
+  "description": "<p><strong>Hack+</strong> automates the rules of the Cthulhu Hack system for Foundry VTT: combat, sanity and insanity, Out of Action, abilities, ammunition, lights and character creation. Unofficial fan tool. English, French, Spanish.</p>",
+  "version": "1.4.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Percevalord",
+      "url": "https://ko-fi.com/percevalord"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "cthack",
+        "type": "system"
+      }
+    ],
+    "recommends": [
+      {
+        "id": "sequencer",
+        "type": "module",
+        "reason": "Effets visuels des tirs et des coups"
+      }
+    ]
+  },
+  "socket": true,
+  "url": "https://github.com/Percevalord/hack-plus",
+  "manifest": "https://raw.githubusercontent.com/Percevalord/hack-plus/main/module.json",
+  "download": "https://github.com/Percevalord/hack-plus/raw/main/hack-plus.zip",
+  "readme": "https://github.com/Percevalord/hack-plus#readme",
+  "bugs": "https://github.com/Percevalord/hack-plus/issues",
+  "license": "https://github.com/Percevalord/hack-plus/blob/main/LICENSE"
+}

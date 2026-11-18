@@ -1,0 +1,255 @@
+{
+ "CTHP": {
+  "Settings": {
+   "degatsAuto": {
+    "name": "Automatic damage and counter-attacks",
+    "hint": "Damage is rolled and removed from Hit Points automatically; the monster picks a random attack when it strikes back."
+   },
+   "riposteDistance": {
+    "name": "Counter-attack after a missed ranged shot",
+    "hint": "Book rule: every failed attack roll exposes the character. Unchecked: a missed shot from afar simply misses."
+   },
+   "folie": {
+    "name": "Automatic temporary insanity",
+    "hint": "When a Sanity die drops, the system's official table is drawn and the condition put on the character. On a d4: permanent madness."
+   },
+   "choc": {
+    "name": "Shock rule instead of temporary insanity",
+    "hint": "Book option: when the Sanity die drops, draw the Shock table (short effects) instead of temporary insanity."
+   },
+   "horsJeu": {
+    "name": "Automatic Out of Action",
+    "hint": "At 0 HP the character is Out of Action; at the end of the combat the Consequences table is drawn (1d10) and the condition put on the sheet; survivors recover 1d4 HP."
+   },
+   "premiereVue": {
+    "name": "Sanity test at the first sight of a monster",
+    "hint": "When the GM reveals an opponent, every character on the scene makes a Sanity test (once per kind of creature)."
+   },
+   "lampesMinutes": {
+    "name": "Lights: real minutes between two usage tests",
+    "hint": "A lit lamp tests its usage die at this interval (game not paused). 0 = never."
+   },
+   "playlistCombat": {
+    "name": "Combat playlist",
+    "hint": "Name of the playlist played at random during a combat (empty = no combat music)."
+   },
+   "sons": {
+    "name": "Combat sounds",
+    "hint": "Turns on the sounds chosen below and on the sheets."
+   },
+   "vfx": {
+    "name": "Combat visual effects",
+    "hint": "Muzzle flashes, hits, blood (requires the Sequencer module)."
+   },
+   "sonPistolet": {
+    "name": "Sound: pistol shot",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonFusil": {
+    "name": "Sound: rifle shot",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonRafale": {
+    "name": "Sound: burst",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonPompe": {
+    "name": "Sound: shotgun",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonExplosion": {
+    "name": "Sound: explosion",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonVide": {
+    "name": "Sound: empty weapon (click)",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonRecharge": {
+    "name": "Sound: reload",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonCoeur": {
+    "name": "Sound: heartbeat (first sight)",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonDouleurPJ": {
+    "name": "Default sound: character hurt",
+    "hint": "Used when the character sheet has no sound of its own."
+   },
+   "sonMortPJ": {
+    "name": "Default sound: character goes down",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "sonDouleurMonstre": {
+    "name": "Default sound: opponent hurt",
+    "hint": "Used when the opponent sheet has no sound of its own."
+   },
+   "sonMortMonstre": {
+    "name": "Default sound: opponent killed",
+    "hint": "Choose a sound file (empty = no sound)."
+   },
+   "combatAuto": {
+    "name": "Automatic combat when a monster appears",
+    "hint": "When the GM reveals a hidden opponent, a combat starts with the characters of the scene (no initiative roll: investigators first, opponents after, order can be changed by drag and drop). Every opponent revealed afterwards joins the combat."
+   }
+  },
+  "Combat": {
+   "boutPortant": "Point-blank shot at {cible}: Disadvantage.",
+   "tirer": "Shoot (Dexterity) — target first with T",
+   "frapper": "Attack (Strength) — target first with T",
+   "dejaMort": "{nom} is already down. Pick another target.",
+   "tirManque": "The shot misses. {nom} creeps closer…",
+   "degats": "Damage",
+   "nat1": "Natural 1: double damage ({total} × 2{armure}).",
+   "moinsArmure": " − {n} armour",
+   "nat20": "Natural 20: the blow lands twice ({total} × 2).",
+   "armurePJ": "{nom}'s armour absorbs {n} point(s).",
+   "effondre": "<strong>{nom}</strong> collapses: 0 hit points. <em>Out of Action: once out of danger, roll 1d10 on the Out of Action Consequences table.</em>"
+  },
+  "Folie": {
+   "definitive": "<strong>{nom} sinks into permanent madness.</strong> The player may say goodbye: one last scene, without solving the plot for the others.",
+   "acces": "<strong>{nom}</strong>: Sanity {avant} → {apres}. Temporary insanity!",
+   "choc": "<strong>{nom}</strong>: Sanity {avant} → {apres}. Shock!",
+   "tableAbsente": "Table not found in the Cthulhu Hack system: roll it by hand.",
+   "test": "Sanity test",
+   "sm": "Sanity",
+   "desavantage": "Disadvantage",
+   "baisse": "the die drops ({de})",
+   "tient": "holds on."
+  },
+  "HorsJeu": {
+   "tombe": "<strong>{nom} is Out of Action</strong>: staggering, reeling, unable to act.",
+   "finCombat": "Consequences will be drawn at the end of the combat.",
+   "horsDanger": "<strong>{nom}</strong> is out of danger: Out of Action consequences (1d10).",
+   "survit": "{nom} survives and recovers {pv} HP ({total} HP)."
+  },
+  "Munitions": {
+   "ligne": "Ammo: {n} / {max}",
+   "videTexte": "the weapon is empty",
+   "cible": "To shoot with {arme}, target someone first (T key on a token).",
+   "clic": "<strong>Click!</strong> {arme} is empty. Nothing happens.",
+   "recharge": "<strong>{nom}</strong> reloads {arme} ({n} round(s))."
+  },
+  "Lumiere": {
+   "allume": "{nom} lights: {objet}.",
+   "eteint": "{nom} puts out: {objet}.",
+   "allumer": "Light",
+   "eteindre": "Put out",
+   "epuisee": "Spent",
+   "epuiseeObjet": "{objet} is spent.",
+   "brule": "{nom}'s <strong>{objet}</strong> still burns ({de}: {r}).",
+   "faiblit": "{nom}'s <strong>{objet}</strong> grows weaker ({de}: {r}, now {nd}).",
+   "fin": {
+    "lampe": "{nom}'s {objet} goes out for good: the battery is dead.",
+    "lanterne": "{nom}'s {objet} goes out for good: not a drop of oil left.",
+    "torche": "{nom}'s {objet} is nothing but an ember.",
+    "bougie": "{nom}'s {objet}: the last candle has burnt out.",
+    "briquet": "{nom}'s {objet}: nothing left to make fire."
+   },
+   "type": {
+    "lampe": "Electric torch",
+    "lanterne": "Lantern / oil lamp",
+    "torche": "Torch",
+    "bougie": "Candle",
+    "briquet": "Lighter / matches"
+   }
+  },
+  "Objets": {
+   "bouton": "Use",
+   "utilise": "<strong>{nom}</strong> uses <strong>{objet}</strong>.",
+   "deUsage": "Usage die",
+   "tientBon": "holds",
+   "passeA": "drops to {de}",
+   "epuise": "spent",
+   "epuiseObjet": "{objet} is spent.",
+   "soins": "Healing ({formule}): {r} → <strong>{nom}</strong> {avant} → {apres} HP.",
+   "detPasCarte": "Nothing: the character is not on the map.",
+   "detRien": "Nothing. No presence within {portee} metres… for now.",
+   "detBrule": "<strong>It burns.</strong> Something is here, very close — a few steps away.",
+   "detChaud": "<strong>It is warm.</strong> A presence, not far.",
+   "detTiede": "<strong>It grows lukewarm.</strong> A presence, somewhere within {portee} metres.",
+   "secret": "(only {nom} and the GM know)"
+  },
+  "Fiche": {
+   "ammoMax": "Max ammo",
+   "ammoMaxAide": "Empty = ammunition not counted",
+   "ammoCost": "Rounds per shot",
+   "ammoCostAide": "1 by default; 3 for a burst",
+   "armure": "Worn armour (points)",
+   "armureAide": "Reduces the damage taken by the character (leather 1, reinforced 2, plate 3)",
+   "lumiere": "Light source",
+   "aucune": "— none —",
+   "recharge": "Reload: rounds",
+   "rechargeAide": "Box of cartridges: reloads by itself the weapons of the character who picks it up",
+   "rechargeArmes": "… for the weapons",
+   "rechargeArmesAide": "all (or: Lebel, Mauser)",
+   "effet": "\"Use\" button effect",
+   "effetAide": "What happens when it is used (empty = no button)",
+   "action": "Automatic action",
+   "actionSoin": "Heals (targeted ally or self)",
+   "actionDetecteur": "Detects nearby creatures",
+   "soinPortee": "Healing (formula) / detector range (m)",
+   "humain": "Ordinary human (no Sanity test, invisible to detectors)",
+   "sonDouleur": "Sound when hurt",
+   "sonMort": "Sound when going down",
+   "sonDefaut": "default sound from the settings",
+   "parcourir": "Choose a sound file"
+  },
+  "Capacites": {
+   "bouton": "Use",
+   "utilise": "<strong>{nom}</strong> uses an ability.",
+   "dejaUtilisee": "{cap}: already used {quand}.",
+   "per": {
+    "Session": "this session",
+    "Hour": "this hour",
+    "Fight": "during this fight",
+    "Permanent": "",
+    "": ""
+   },
+   "cibler": "{cap}: target someone first (T key).",
+   "mainSure": "<strong>{nom}</strong> — <strong>{cap}</strong>: the shot at {cible} hits automatically.",
+   "horsCombat": "{cap}: normally out of combat.",
+   "poussee": "{cap} — Hit Die {de}: {r} → {avant} → {apres} HP.",
+   "erudit": "{cap}: automatically succeeds at the next Intelligence or Wisdom save.",
+   "deduction": "{cap}: <strong>the GM gives a clue</strong> about the next step of the investigation.",
+   "rechargeCombat": "End of combat: \"once per fight\" abilities are available again.",
+   "rechargeHeure": "One hour of play: \"once per hour\" abilities are recharged.",
+   "macroNom": "Hack+ — New session",
+   "nouvelleSession": "<strong>New session</strong>: all character abilities are recharged ({n})."
+  },
+  "PremiereVue": {
+   "titre": "First sight — {monstre}"
+  },
+  "Generateur": {
+   "bouton": "New character",
+   "titre": "Hack+ — New character",
+   "nom": "Name",
+   "archetype": "Archetype",
+   "metier": "Occupation",
+   "metierAide": "e.g. nurse, reporter…",
+   "suivant": "Next",
+   "creer": "Create",
+   "titreCapas": "{arch} — abilities",
+   "primaire": "Archetype ability",
+   "choisis": "Pick <strong>two</strong>:",
+   "pasDeux": "{n} ability(ies) picked instead of 2 — you can fix it on the sheet.",
+   "pasArchetypes": "Archetype compendium not found (Cthulhu Hack system).",
+   "capaAbsente": "Ability \"{cap}\" not found in the compendium.",
+   "sansNom": "Nameless {arch}",
+   "cree": "<strong>{nom}</strong> ({arch}) is created.",
+   "sauvegardes": "Saves",
+   "capacites": "Abilities"
+  },
+  "Statut": {
+   "lumiere": "Light",
+   "munitions": "Ammo",
+   "eteinte": "out"
+  },
+  "Soutien": {
+   "name": "Support Hack+",
+   "hint": "Hack+ is free. If it saves you time at the table, a coffee on Ko-fi helps keep it alive.",
+   "label": "Open Ko-fi"
+  }
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "CTHP": {
+  "Settings": {
+   "degatsAuto": {
+    "name": "Daño y contraataques automáticos",
+    "hint": "El daño se tira y se resta de los Puntos de Vida automáticamente; el monstruo elige un ataque al azar cuando contraataca."
+   },
+   "riposteDistance": {
+    "name": "Contraataque tras un disparo fallado a distancia",
+    "hint": "Regla del libro: toda tirada de ataque fallada expone al personaje. Desmarcado: un disparo fallado de lejos simplemente falla."
+   },
+   "folie": {
+    "name": "Locura temporal automática",
+    "hint": "Cuando baja un dado de Cordura, se tira la tabla oficial del sistema y se aplica el estado al personaje. Con un d4: locura permanente."
+   },
+   "choc": {
+    "name": "Regla de Conmoción en lugar de la locura temporal",
+    "hint": "Opción del libro: cuando baja el dado de Cordura, se tira la tabla de Conmoción (efectos breves) en lugar de la locura temporal."
+   },
+   "horsJeu": {
+    "name": "Fuera de juego automático",
+    "hint": "Con 0 PV el personaje queda Fuera de juego; al final del combate se tira la tabla de Consecuencias (1d10) y se aplica el estado; si sobrevive, recupera 1d4 PV."
+   },
+   "premiereVue": {
+    "name": "Tirada de Cordura al ver un monstruo por primera vez",
+    "hint": "Cuando el DJ revela a un adversario, cada personaje de la escena hace una tirada de Cordura (una vez por tipo de criatura)."
+   },
+   "lampesMinutes": {
+    "name": "Luces: minutos reales entre dos tiradas de uso",
+    "hint": "Una lámpara encendida tira su dado de uso a este intervalo (partida sin pausa). 0 = nunca."
+   },
+   "playlistCombat": {
+    "name": "Lista de combate",
+    "hint": "Nombre de la lista de reproducción que suena al azar durante un combate (vacío = sin música de combate)."
+   },
+   "sons": {
+    "name": "Sonidos de combate",
+    "hint": "Activa los sonidos elegidos abajo y en las fichas."
+   },
+   "vfx": {
+    "name": "Efectos visuales de combate",
+    "hint": "Fogonazos, golpes, sangre (requiere el módulo Sequencer)."
+   },
+   "sonPistolet": {
+    "name": "Sonido: disparo de pistola",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonFusil": {
+    "name": "Sonido: disparo de fusil",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonRafale": {
+    "name": "Sonido: ráfaga",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonPompe": {
+    "name": "Sonido: escopeta",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonExplosion": {
+    "name": "Sonido: explosión",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonVide": {
+    "name": "Sonido: arma vacía (clic)",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonRecharge": {
+    "name": "Sonido: recarga",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonCoeur": {
+    "name": "Sonido: latido (primera visión)",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonDouleurPJ": {
+    "name": "Sonido por defecto: personaje herido",
+    "hint": "Se usa cuando la ficha del personaje no tiene sonido propio."
+   },
+   "sonMortPJ": {
+    "name": "Sonido por defecto: personaje que cae",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "sonDouleurMonstre": {
+    "name": "Sonido por defecto: adversario herido",
+    "hint": "Se usa cuando la ficha del adversario no tiene sonido propio."
+   },
+   "sonMortMonstre": {
+    "name": "Sonido por defecto: adversario muerto",
+    "hint": "Elige un archivo de sonido (vacío = sin sonido)."
+   },
+   "combatAuto": {
+    "name": "Combate automático cuando aparece un monstruo",
+    "hint": "Cuando el DJ revela a un adversario oculto, empieza un combate con los personajes de la escena (sin tirada de iniciativa: primero los investigadores, después los adversarios; el orden se cambia arrastrando). Cada adversario revelado después se une al combate."
+   }
+  },
+  "Combat": {
+   "boutPortant": "Disparo a quemarropa contra {cible}: Desventaja.",
+   "tirer": "Disparar (Destreza) — apunta antes con T",
+   "frapper": "Atacar (Fuerza) — apunta antes con T",
+   "dejaMort": "{nom} ya está fuera de combate. Elige otro objetivo.",
+   "tirManque": "El disparo falla. {nom} se acerca…",
+   "degats": "Daño",
+   "nat1": "1 natural: daño doble ({total} × 2{armure}).",
+   "moinsArmure": " − {n} de armadura",
+   "nat20": "20 natural: el golpe acierta dos veces ({total} × 2).",
+   "armurePJ": "La armadura de {nom} absorbe {n} punto(s).",
+   "effondre": "<strong>{nom}</strong> se desploma: 0 puntos de vida. <em>Fuera de juego: cuando esté a salvo, tira 1d10 en la tabla de Consecuencias.</em>"
+  },
+  "Folie": {
+   "definitive": "<strong>{nom} se hunde en la locura para siempre.</strong> El jugador puede despedirse: una última escena, sin resolver la trama por los demás.",
+   "acces": "<strong>{nom}</strong>: Cordura {avant} → {apres}. ¡Locura temporal!",
+   "choc": "<strong>{nom}</strong>: Cordura {avant} → {apres}. ¡Conmoción!",
+   "tableAbsente": "Tabla no encontrada en el sistema Cthulhu Hack: tírala a mano.",
+   "test": "Tirada de Cordura",
+   "sm": "Cordura",
+   "desavantage": "Desventaja",
+   "baisse": "el dado baja ({de})",
+   "tient": "aguanta."
+  },
+  "HorsJeu": {
+   "tombe": "<strong>{nom} queda Fuera de juego</strong>: se tambalea, incapaz de actuar.",
+   "finCombat": "Las consecuencias se tirarán al final del combate.",
+   "horsDanger": "<strong>{nom}</strong> está a salvo: consecuencias de Fuera de juego (1d10).",
+   "survit": "{nom} sobrevive y recupera {pv} PV ({total} PV)."
+  },
+  "Munitions": {
+   "ligne": "Munición: {n} / {max}",
+   "videTexte": "el arma está vacía",
+   "cible": "Para disparar con {arme}, apunta antes a alguien (tecla T sobre una ficha).",
+   "clic": "<strong>¡Clic!</strong> {arme} está vacía. No pasa nada.",
+   "recharge": "<strong>{nom}</strong> recarga {arme} ({n} cartucho(s))."
+  },
+  "Lumiere": {
+   "allume": "{nom} enciende: {objet}.",
+   "eteint": "{nom} apaga: {objet}.",
+   "allumer": "Encender",
+   "eteindre": "Apagar",
+   "epuisee": "Agotada",
+   "epuiseeObjet": "{objet} está agotada.",
+   "brule": "<strong>{objet}</strong> de {nom} sigue ardiendo ({de}: {r}).",
+   "faiblit": "<strong>{objet}</strong> de {nom} se debilita ({de}: {r}, pasa a {nd}).",
+   "fin": {
+    "lampe": "{objet} de {nom} se apaga para siempre: la pila ha muerto.",
+    "lanterne": "{objet} de {nom} se apaga para siempre: ni una gota de aceite.",
+    "torche": "{objet} de {nom} ya no es más que una brasa.",
+    "bougie": "{objet} de {nom}: la última vela se ha consumido.",
+    "briquet": "{objet} de {nom}: nada con qué hacer fuego."
+   },
+   "type": {
+    "lampe": "Linterna eléctrica",
+    "lanterne": "Farol / lámpara de aceite",
+    "torche": "Antorcha",
+    "bougie": "Vela",
+    "briquet": "Mechero / cerillas"
+   }
+  },
+  "Objets": {
+   "bouton": "Usar",
+   "utilise": "<strong>{nom}</strong> usa <strong>{objet}</strong>.",
+   "deUsage": "Dado de uso",
+   "tientBon": "aguanta",
+   "passeA": "pasa a {de}",
+   "epuise": "agotado",
+   "epuiseObjet": "{objet} está agotado.",
+   "soins": "Curación ({formule}): {r} → <strong>{nom}</strong> {avant} → {apres} PV.",
+   "detPasCarte": "Nada: el personaje no está en el mapa.",
+   "detRien": "Nada. Ninguna presencia a menos de {portee} metros… por ahora.",
+   "detBrule": "<strong>Quema.</strong> Algo está aquí, muy cerca, a unos pasos.",
+   "detChaud": "<strong>Está caliente.</strong> Una presencia, no muy lejos.",
+   "detTiede": "<strong>Se entibia.</strong> Una presencia, en algún lugar a menos de {portee} metros.",
+   "secret": "(solo {nom} y el DJ lo saben)"
+  },
+  "Fiche": {
+   "ammoMax": "Munición máx.",
+   "ammoMaxAide": "Vacío = munición no contada",
+   "ammoCost": "Balas por disparo",
+   "ammoCostAide": "1 por defecto; 3 para una ráfaga",
+   "armure": "Armadura llevada (puntos)",
+   "armureAide": "Reduce el daño recibido por el personaje (cuero 1, reforzada 2, placas 3)",
+   "lumiere": "Fuente de luz",
+   "aucune": "— ninguna —",
+   "recharge": "Recarga: cartuchos",
+   "rechargeAide": "Caja de cartuchos: recarga sola las armas del personaje que la recoge",
+   "rechargeArmes": "… para las armas",
+   "rechargeArmesAide": "todas (o: Lebel, Mauser)",
+   "effet": "Efecto del botón «Usar»",
+   "effetAide": "Lo que pasa al usarlo (vacío = sin botón)",
+   "action": "Acción automática",
+   "actionSoin": "Cura (aliado apuntado o uno mismo)",
+   "actionDetecteur": "Detecta criaturas cercanas",
+   "soinPortee": "Curación (fórmula) / alcance del detector (m)",
+   "humain": "Humano corriente (sin tirada de Cordura, invisible a los detectores)",
+   "sonDouleur": "Sonido al ser herido",
+   "sonMort": "Sonido al caer",
+   "sonDefaut": "sonido por defecto de los ajustes",
+   "parcourir": "Elegir un archivo de sonido"
+  },
+  "Capacites": {
+   "bouton": "Usar",
+   "utilise": "<strong>{nom}</strong> usa una capacidad.",
+   "dejaUtilisee": "{cap}: ya usada {quand}.",
+   "per": {
+    "Session": "en esta sesión",
+    "Hour": "en esta hora",
+    "Fight": "en este combate",
+    "Permanent": "",
+    "": ""
+   },
+   "cibler": "{cap}: apunta antes a alguien (tecla T).",
+   "mainSure": "<strong>{nom}</strong> — <strong>{cap}</strong>: el disparo contra {cible} acierta automáticamente.",
+   "horsCombat": "{cap}: normalmente fuera de combate.",
+   "poussee": "{cap} — Dado de Vida {de}: {r} → {avant} → {apres} PV.",
+   "erudit": "{cap}: supera automáticamente su próxima salvación de Inteligencia o Sabiduría.",
+   "deduction": "{cap}: <strong>el DJ da una pista</strong> sobre el siguiente paso de la investigación.",
+   "rechargeCombat": "Fin del combate: las capacidades «una vez por combate» vuelven a estar disponibles.",
+   "rechargeHeure": "Una hora de juego: las capacidades «una vez por hora» se recargan.",
+   "macroNom": "Hack+ — Nueva sesión",
+   "nouvelleSession": "<strong>Nueva sesión</strong>: todas las capacidades de los personajes se recargan ({n})."
+  },
+  "PremiereVue": {
+   "titre": "Primera visión — {monstre}"
+  },
+  "Generateur": {
+   "bouton": "Nuevo personaje",
+   "titre": "Hack+ — Nuevo personaje",
+   "nom": "Nombre",
+   "archetype": "Arquetipo",
+   "metier": "Oficio",
+   "metierAide": "p. ej. enfermera, reportero…",
+   "suivant": "Siguiente",
+   "creer": "Crear",
+   "titreCapas": "{arch} — capacidades",
+   "primaire": "Capacidad del arquetipo",
+   "choisis": "Elige <strong>dos</strong>:",
+   "pasDeux": "{n} capacidad(es) elegida(s) en lugar de 2: puedes corregirlo en la ficha.",
+   "pasArchetypes": "Compendio de arquetipos no encontrado (sistema Cthulhu Hack).",
+   "capaAbsente": "Capacidad «{cap}» no encontrada en el compendio.",
+   "sansNom": "{arch} sin nombre",
+   "cree": "<strong>{nom}</strong> ({arch}) ha sido creado.",
+   "sauvegardes": "Salvaciones",
+   "capacites": "Capacidades"
+  },
+  "Statut": {
+   "lumiere": "Luz",
+   "munitions": "Munición",
+   "eteinte": "apagada"
+  },
+  "Soutien": {
+   "name": "Apoyar Hack+",
+   "hint": "Hack+ es gratuito. Si te ahorra tiempo en la mesa, un café en Ko-fi ayuda a mantenerlo vivo.",
+   "label": "Abrir Ko-fi"
+  }
+ }
+}
