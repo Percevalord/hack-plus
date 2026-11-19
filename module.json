@@ -2,7 +2,7 @@
   "id": "hack-plus",
   "title": "Hack+",
   "description": "<p><strong>Hack+</strong> automates the rules of the Cthulhu Hack system for Foundry VTT: combat, sanity and insanity, Out of Action, abilities, ammunition, lights and character creation. Unofficial fan tool. English, French, Spanish.</p>",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "compatibility": {
     "minimum": "13",
     "verified": "14"

@@ -98,6 +98,7 @@
    "boutPortant": "Disparo a quemarropa contra {cible}: Desventaja.",
    "tirer": "Disparar (Destreza) — apunta antes con T",
    "frapper": "Atacar (Fuerza) — apunta antes con T",
+   "tousVaincus": "Todos los adversarios están fuera de combate: puedes terminar el combate.",
    "dejaMort": "{nom} ya está fuera de combate. Elige otro objetivo.",
    "tirManque": "El disparo falla. {nom} se acerca…",
    "degats": "Daño",

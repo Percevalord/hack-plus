@@ -3,7 +3,7 @@
    - no combat yet: a combat starts with every character of the scene, then the opponent (round 1);
    - combat running: the opponent joins at the end of the order.
    The GM can still drag combatants to change the order (Mythos creatures can be moved up: they act at the same time). */
-import { gm1, reglage, estPJ } from "./cp.mjs";
+import { gm1, reglage, estPJ, t } from "./cp.mjs";
 const fileAttente = []; let occupe = false;
 async function rejoindre(td) {
   const sc = td.parent; if (!sc?.active || td.actor?.type !== "opponent" || (td.actor.system?.hp?.value ?? 1) <= 0) return;
@@ -27,3 +27,22 @@ async function rejoindre(td) {
 async function vider() { if (occupe) return; occupe = true; try { while (fileAttente.length) await rejoindre(fileAttente.shift()); } catch (e) { console.error("hack-plus | combat", e); } finally { occupe = false; } }
 // several opponents revealed together are added one after the other, in a single combat
 Hooks.on("updateToken", (td, ch) => { if (ch.hidden !== false || !gm1() || !reglage("combatAuto")) return; fileAttente.push(td); setTimeout(vider, 300); });
+
+// an opponent at 0 HP: "dead" marker on its tokens, marked defeated in the combat (skipped in the order);
+// healed back above 0: everything is undone. When every opponent of the combat is down, the GM is told.
+const prevenu = new Set();
+Hooks.on("updateActor", async (a, ch) => {
+  if (!gm1() || !reglage("combatAuto") || a.type !== "opponent") return;
+  const hp = foundry.utils.getProperty(ch, "system.hp.value"); if (hp === undefined) return;
+  const ko = hp <= 0;
+  for (const tk of a.getActiveTokens()) {
+    try { if (tk.actor.statuses.has("dead") !== ko) await tk.actor.toggleStatusEffect("dead", { active: ko, overlay: true }); } catch (e) {}
+    for (const c of game.combats.filter(x => x.scene?.id === tk.document.parent?.id)) {
+      const cb = c.combatants.find(x => x.tokenId === tk.id);
+      if (cb && cb.defeated !== ko) await cb.update({ defeated: ko });
+      const tous = c.started && c.combatants.filter(x => x.actor?.type === "opponent").every(x => x.defeated || (x.actor?.system?.hp?.value ?? 1) <= 0);
+      if (!tous) prevenu.delete(c.id);
+      else if (ko && !prevenu.has(c.id)) { prevenu.add(c.id); ui.notifications.info(t("Combat.tousVaincus")); }
+    }
+  }
+});

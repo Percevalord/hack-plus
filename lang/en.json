@@ -98,6 +98,7 @@
    "boutPortant": "Point-blank shot at {cible}: Disadvantage.",
    "tirer": "Shoot (Dexterity) — target first with T",
    "frapper": "Attack (Strength) — target first with T",
+   "tousVaincus": "Every opponent is out of the fight: you can end the combat.",
    "dejaMort": "{nom} is already down. Pick another target.",
    "tirManque": "The shot misses. {nom} creeps closer…",
    "degats": "Damage",

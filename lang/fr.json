@@ -98,6 +98,7 @@
    "boutPortant": "Tir à bout portant sur {cible} : Désavantage.",
    "tirer": "Tirer (Dextérité) — cible d'abord avec T",
    "frapper": "Attaquer (Force) — cible d'abord avec T",
+   "tousVaincus": "Tous les adversaires sont hors de combat : tu peux terminer le combat.",
    "dejaMort": "{nom} est déjà hors de combat. Choisis une autre cible.",
    "tirManque": "Le tir manque. {nom} se rapproche…",
    "degats": "Dégâts",
