@@ -1,4 +1,4 @@
-# Hack+  (v1.4.1)
+# Hack+  (v1.0.0)
 
 ☕ **Hack+ is free.** If it helps your table, you can support it on Ko-fi: https://ko-fi.com/percevalord
 
