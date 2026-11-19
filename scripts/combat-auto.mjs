@@ -35,9 +35,11 @@ Hooks.on("updateActor", async (a, ch) => {
   if (!gm1() || !reglage("combatAuto") || a.type !== "opponent") return;
   const hp = foundry.utils.getProperty(ch, "system.hp.value"); if (hp === undefined) return;
   const ko = hp <= 0;
-  for (const tk of a.getActiveTokens()) {
-    try { if (tk.actor.statuses.has("dead") !== ko) await tk.actor.toggleStatusEffect("dead", { active: ko, overlay: true }); } catch (e) {}
-    for (const c of game.combats.filter(x => x.scene?.id === tk.document.parent?.id)) {
+  // token documents (not canvas tokens): works even when the scene is not displayed
+  const docs = a.isToken ? [a.token] : game.scenes.contents.flatMap(sc => sc.tokens.filter(x => x.actorLink && x.actorId === a.id));
+  for (const tk of docs) {
+    try { if (tk.actor && tk.actor.statuses.has("dead") !== ko) await tk.actor.toggleStatusEffect("dead", { active: ko, overlay: true }); } catch (e) {}
+    for (const c of game.combats.filter(x => x.scene?.id === tk.parent?.id)) {
       const cb = c.combatants.find(x => x.tokenId === tk.id);
       if (cb && cb.defeated !== ko) await cb.update({ defeated: ko });
       const tous = c.started && c.combatants.filter(x => x.actor?.type === "opponent").every(x => x.defeated || (x.actor?.system?.hp?.value ?? 1) <= 0);
