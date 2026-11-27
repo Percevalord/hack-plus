@@ -2,7 +2,7 @@
   "id": "hack-plus",
   "title": "Hack+",
   "description": "<p><strong>Hack+</strong> automates the rules of the Cthulhu Hack system for Foundry VTT: combat, sanity and insanity, Out of Action, abilities, ammunition, lights and character creation. Unofficial fan tool. English, French, Spanish.</p>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -51,7 +51,7 @@
   "socket": true,
   "url": "https://github.com/Percevalord/hack-plus",
   "manifest": "https://raw.githubusercontent.com/Percevalord/hack-plus/main/module.json",
-  "download": "https://github.com/Percevalord/hack-plus/releases/download/v1.0.0/hack-plus.zip",
+  "download": "https://github.com/Percevalord/hack-plus/releases/download/v1.0.1/hack-plus.zip",
   "readme": "https://github.com/Percevalord/hack-plus#readme",
   "bugs": "https://github.com/Percevalord/hack-plus/issues",
   "license": "https://github.com/Percevalord/hack-plus/blob/main/LICENSE"

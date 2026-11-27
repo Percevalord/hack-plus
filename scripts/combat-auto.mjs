@@ -9,19 +9,21 @@ async function rejoindre(td) {
   const sc = td.parent; if (!sc?.active || td.actor?.type !== "opponent" || (td.actor.system?.hp?.value ?? 1) <= 0) return;
   let c = game.combats.find(x => x.scene?.id === sc.id);
   const fin = (cb) => Math.max(0, ...cb.combatants.map(x => x.sort ?? 0)) + 10;
+  const debut = (cb) => Math.min(1, ...cb.combatants.map(x => x.sort ?? 0)) - 1;
+  const place = (n) => ({ flags: { cthack: { sort: n } } });   // the system sorts the combatants by flags.cthack.sort
   if (!c) {
     c = await Combat.create({ scene: sc.id, active: true });
     const pjs = sc.tokens.filter(x => estPJ(x.actor) && !x.hidden);
-    await c.createEmbeddedDocuments("Combatant", [...pjs.map((x, i) => ({ tokenId: x.id, sceneId: sc.id, actorId: x.actorId, sort: i * 10 })),
-      { tokenId: td.id, sceneId: sc.id, actorId: td.actorId, sort: 1000 }]);
+    await c.createEmbeddedDocuments("Combatant", [...pjs.map((x, i) => ({ tokenId: x.id, sceneId: sc.id, actorId: x.actorId, ...place((i + 1) * 10) })),
+      { tokenId: td.id, sceneId: sc.id, actorId: td.actorId, ...place(1000) }]);
     await c.startCombat();
     return;
   }
   const deja = c.combatants.find(x => x.tokenId === td.id);
   if (deja) { if (deja.hidden) await deja.update({ hidden: false }); return; }
   for (const x of sc.tokens.filter(x => estPJ(x.actor) && !x.hidden && !c.combatants.some(y => y.tokenId === x.id)))   // a character who arrived meanwhile
-    await c.createEmbeddedDocuments("Combatant", [{ tokenId: x.id, sceneId: sc.id, actorId: x.actorId, sort: -10 }]);
-  await c.createEmbeddedDocuments("Combatant", [{ tokenId: td.id, sceneId: sc.id, actorId: td.actorId, sort: Math.max(1000, fin(c)) }]);
+    await c.createEmbeddedDocuments("Combatant", [{ tokenId: x.id, sceneId: sc.id, actorId: x.actorId, ...place(debut(c)) }]);
+  await c.createEmbeddedDocuments("Combatant", [{ tokenId: td.id, sceneId: sc.id, actorId: td.actorId, ...place(Math.max(1000, fin(c))) }]);
   if (!c.started) await c.startCombat();
 }
 async function vider() { if (occupe) return; occupe = true; try { while (fileAttente.length) await rejoindre(fileAttente.shift()); } catch (e) { console.error("hack-plus | combat", e); } finally { occupe = false; } }

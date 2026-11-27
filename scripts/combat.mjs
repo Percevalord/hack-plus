@@ -27,7 +27,8 @@ Hooks.on("renderActorSheetV2", (app, html) => {
 });
 Hooks.on("preCreateChatMessage", (msg, data) => {
   if (!actif()) return; const sy = data.system ?? msg.system;
-  if (["weapon", "save"].includes(sy?.rollType) && !sy?.damage) { const tg = game.user.targets.first(); const hp = tg?.actor?.system?.hp?.value;
+  const attaque = sy?.rollType === "weapon" || (sy?.rollType === "save" && !!sy?.attackDamage);
+  if (attaque && !sy?.damage) { const tg = game.user.targets.first(); const hp = tg?.actor?.system?.hp?.value;
     if (tg?.actor?.type === "opponent" && hp !== undefined && hp <= 0) { ui.notifications.warn(t("Combat.dejaMort", { nom: tg.name })); return false; } }
 });
 const busy = new Set();
@@ -74,7 +75,7 @@ async function appliquer(msg) {
   await msg.update({ "system.damage": { ...dmg, real: ctx.real, applied: true, hpBefore, hpAfter } });
   if (ctx.notes.length) ChatMessage.create({ content: `<p><em>${ctx.notes.join(" ")}</em></p>` });
   if (hpAfter <= 0 && hpBefore > 0) {
-    if (victim.type === "opponent") { try { await victim.toggleStatusEffect("dead", { active: true, overlay: true }); } catch (e) {} }
+    if (victim.type === "opponent") { if (!reglage("combatAuto")) try { await victim.toggleStatusEffect("dead", { active: true, overlay: true }); } catch (e) {} }   // otherwise combat-auto.mjs does it
     else if (!reglage("horsJeu")) ChatMessage.create({ content: `<p>${t("Combat.effondre", { nom: victim.name })}</p>` });
   }
 }

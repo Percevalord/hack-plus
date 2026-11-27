@@ -6,7 +6,7 @@ export async function consequences(actor) {
   if (!actor.getFlag(MOD, "horsJeu")) return; await actor.unsetFlag(MOD, "horsJeu"); const sp = ChatMessage.getSpeaker({ actor });
   await ChatMessage.create({ speaker: sp, content: `<p>🩸 ${t("HorsJeu.horsDanger", { nom: actor.name })}</p>` });
   const r = await tirerEtat(actor, "horsjeu"); if (!r) return ChatMessage.create({ speaker: sp, content: `<p><em>${t("Folie.tableAbsente")}</em></p>` });
-  if (r.mort) { for (const tk of actor.getActiveTokens()) try { await tk.actor.toggleStatusEffect("dead", { active: true, overlay: true }); } catch (e) {} return; }
+  if (r.mort) { try { await actor.toggleStatusEffect("dead", { active: true, overlay: true }); } catch (e) {} return; }
   const soin = await new Roll("1d4").evaluate(); const nv = Math.min(actor.system.hp.max, (actor.system.hp.value || 0) + soin.total);
   await actor.update({ "system.hp.value": nv });
   ChatMessage.create({ speaker: sp, content: `<p>${t("HorsJeu.survit", { nom: actor.name, pv: soin.total, total: nv })}</p>` });
