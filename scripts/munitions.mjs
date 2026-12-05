@@ -12,14 +12,21 @@ export async function setMunitions(item, n) {
 const arme = (sys, speaker) => { if (sys?.rollType !== "weapon" || !sys.itemName) return null;
   const actor = (sys.actor?.uuid && fromUuidSync(sys.actor.uuid)) || ChatMessage.getSpeakerActor(speaker);
   const l = (actor?.items ?? []).filter(i => i.name === sys.itemName && aDesMunitions(i)); return l.find(i => munitions(i) > 0) ?? l[0] ?? null; };
+// Two shots at the same instant (double-click, two players): the shot is reserved at once and the decrements are queued, so no round is lost or fired for free.
+const reserve = new Map(), file = new Map();
+const cout = (i) => Number(i.getFlag(MOD, "ammoCost")) || 1;
 Hooks.on("preCreateChatMessage", (msg, data) => {
   if (!actif()) return; const sys = data.system ?? msg.system; const item = arme(sys, data.speaker ?? msg.speaker); if (!item) return;
   if (!game.user.targets.size && !(sys.targetsCount > 0)) { ui.notifications.warn(t("Munitions.cible", { arme: item.name })); return false; }
-  if (munitions(item) <= 0) { ChatMessage.create({ speaker: msg.speaker, content: `<p>${t("Munitions.clic", { arme: item.name })}</p>` }); sfx("arme-vide", 0.9); return false; }
+  if (munitions(item) - (reserve.get(item.id) ?? 0) <= 0) { ChatMessage.create({ speaker: msg.speaker, content: `<p>${t("Munitions.clic", { arme: item.name })}</p>` }); sfx("arme-vide", 0.9); return false; }
+  const c = cout(item); reserve.set(item.id, (reserve.get(item.id) ?? 0) + c);
+  setTimeout(() => reserve.set(item.id, Math.max(0, (reserve.get(item.id) ?? 0) - c)), 15000);   // safety net if the message is cancelled by another module
 });
 Hooks.on("createChatMessage", async (msg, opts, userId) => {
   if (!actif() || userId !== game.user.id) return; const item = arme(msg.system, msg.speaker); if (!item) return;
-  await setMunitions(item, Math.max(0, munitions(item) - (Number(item.getFlag(MOD, "ammoCost")) || 1)));
+  const c = cout(item); reserve.set(item.id, Math.max(0, (reserve.get(item.id) ?? 0) - c));
+  const suite = (file.get(item.id) ?? Promise.resolve()).then(() => setMunitions(item, Math.max(0, munitions(item) - c)));
+  file.set(item.id, suite.catch(() => {})); await suite;
 });
 async function recharger(actor) {
   if (!actor || actor.type !== "character") return;

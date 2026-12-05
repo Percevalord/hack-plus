@@ -15,9 +15,13 @@ const CAP = {
 };
 const est = (item, k) => estCapacite(item, ...CAP[k]);
 const limitee = (i) => (i.system.uses?.max ?? 0) > 0;
-async function decompter(item) { const u = item.system.uses; if (!limitee(item)) return true;
-  if ((u.value ?? 0) <= 0) { ui.notifications.warn(t("Capacites.dejaUtilisee", { cap: item.name, quand: t(`Capacites.per.${u.per}`) })); return false; }
-  await item.update({ "system.uses.value": u.value - 1 }); return true; }
+const verrou = new Set();   // a second click while the first one is being counted is ignored (no double use)
+async function decompter(item) { if (!limitee(item)) return true;
+  if (verrou.has(item.id)) return false; verrou.add(item.id);
+  try { const u = item.system.uses;
+    if ((u.value ?? 0) <= 0) { ui.notifications.warn(t("Capacites.dejaUtilisee", { cap: item.name, quand: t(`Capacites.per.${u.per}`) })); return false; }
+    await item.update({ "system.uses.value": u.value - 1 }); return true;
+  } finally { verrou.delete(item.id); } }
 export async function capacite(actor, item) {
   const sp = ChatMessage.getSpeaker({ actor }); let txt;
   if (est(item, "mainSure")) {

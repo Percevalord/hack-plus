@@ -17,10 +17,10 @@ export async function deUsage(item) {
 export async function soigner(actor, formule, titre) {
   const c = game.user.targets.first()?.actor; const tg = c?.type === "character" ? c : actor; const r = await new Roll(formule).evaluate();
   const hp = tg.system.hp; const nv = Math.min(hp.max, hp.value + r.total);
-  if (tg.isOwner) await tg.update({ "system.hp.value": nv }); else game.socket.emit(`module.${MOD}`, { soin: tg.uuid, pv: nv });
+  if (tg.isOwner) await tg.update({ "system.hp.value": nv }); else game.socket.emit(`module.${MOD}`, { soin: tg.uuid, gain: r.total });
   return `${titre ? titre + " — " : ""}${t("Objets.soins", { formule, r: r.total, nom: tg.name, avant: hp.value, apres: nv })}`;
 }
-Hooks.once("ready", () => game.socket.on(`module.${MOD}`, async (d) => { if (!gm1() || !d?.soin) return; const a = await fromUuid(d.soin); if (a) await a.update({ "system.hp.value": d.pv }); }));
+Hooks.once("ready", () => game.socket.on(`module.${MOD}`, async (d) => { if (!gm1() || !d?.soin) return; const a = await fromUuid(d.soin); if (a) await a.update({ "system.hp.value": Math.min(a.system.hp.max, a.system.hp.value + (d.gain ?? 0)) }); }));
 function detecteur(actor, portee) {
   const me = actor.getActiveTokens()[0]; const sc = canvas.scene; if (!me || !sc) return t("Objets.detPasCarte");
   const m = sc.grid.distance / sc.grid.size; let best = null;
